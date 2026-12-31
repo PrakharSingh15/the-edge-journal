@@ -1,0 +1,24 @@
+{
+  "name": "the-edge-journal",
+  "private": true,
+  "version": "4.3.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "test": "node --test *tests.mjs",
+    "backup": "node backup.mjs snapshot"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.96.0",
+    "papaparse": "^5.7.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "stripe": "^23.4.0"
+  }
+}

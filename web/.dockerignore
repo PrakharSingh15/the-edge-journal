@@ -1,0 +1,11 @@
+*
+!src/
+!public/
+!*.txt
+!package*.json
+!build.mjs
+!server.mjs
+!storage.mjs
+!web-coach.mjs
+!backup.mjs
+!beta.mjs

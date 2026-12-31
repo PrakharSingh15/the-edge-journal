@@ -1,0 +1,38 @@
+name: edge-journal-web
+services:
+  journal:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    init: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      EDGE_WEB_ORIGIN: https://${EDGE_HOST:?Set EDGE_HOST to the beta hostname}
+      EDGE_WEB_AI_MODEL: ${EDGE_WEB_AI_MODEL:-}
+      EDGE_WEB_AI_KEY: ${EDGE_WEB_AI_KEY:-}
+    volumes:
+      - journal:/data
+    healthcheck:
+      test: ["CMD","node","-e","require('http').get({hostname:'127.0.0.1',port:8080,path:'/api/health',headers:{Host:new URL(process.env.EDGE_WEB_ORIGIN).host}},r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      EDGE_HOST: ${EDGE_HOST:?Set EDGE_HOST to the beta hostname}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddyconfig:/config
+    depends_on:
+      journal:
+        condition: service_healthy
+volumes:
+  journal:
+  certificates:
+  caddyconfig:

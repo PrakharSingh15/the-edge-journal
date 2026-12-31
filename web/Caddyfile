@@ -1,0 +1,5 @@
+{$EDGE_HOST} {
+  encode zstd gzip
+  header X-Robots-Tag "noindex, nofollow"
+  reverse_proxy journal:8080
+}

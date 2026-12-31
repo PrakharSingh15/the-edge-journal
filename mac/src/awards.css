@@ -1,0 +1,517 @@
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.workspace button.medalpanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  align-items: stretch;
+  gap: 0;
+  white-space: normal;
+  text-align: left;
+  overflow: hidden;
+  padding: 0;
+  height: auto;
+  border-radius: 17px;
+  box-shadow: 0 4px 14px #16092306;
+}
+.medalart {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 12px 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    var(--flash),
+    var(--deep) 77%
+  );
+  --deep: #211221;
+  --flash: #92502f;
+  --glow: #ffdd8b;
+}
+.fast .medalart {
+  --deep: #071b24;
+  --flash: #15766c;
+  --glow: #80f9eb;
+}
+.goal .medalart {
+  --deep: #0c1936;
+  --flash: #285792;
+  --glow: #8cc8ff;
+}
+.habit .medalart {
+  --deep: #1a102d;
+  --flash: #664187;
+  --glow: #e9beff;
+}
+.medalart:before,
+.medalart:after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  opacity: 0.32;
+  background: repeating-conic-gradient(
+    from 15deg,
+    var(--glow),
+    transparent 1deg,
+    transparent 10deg
+  );
+  mask-image: radial-gradient(ellipse, black, transparent 74%);
+}
+.medalart:after {
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0px 36px,
+    var(--glow) 37px,
+    transparent 38px
+  );
+}
+.workspace button.medalpanel:disabled {
+  opacity: 1;
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--text);
+  transform: none;
+  cursor: default;
+}
+.medalpanel:disabled .medalart {
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--flash) 55%, #212332),
+    var(--deep)
+  );
+}
+.medallock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--glow);
+  aspect-ratio: 1;
+  position: relative;
+}
+.medallock::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #ffffff11, #00000039);
+  border: 1px solid color-mix(in srgb, var(--glow) 56%, transparent);
+  box-shadow:
+    0 0 0 5px #ffffff0a,
+    inset 0 0 0 5px #ffffff09;
+}
+button .medallock .lucide {
+  width: 23%;
+  height: 23%;
+  stroke-width: 1.6;
+  z-index: 1;
+}
+.medallock b {
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 1.6px;
+  color: #fff;
+  z-index: 1;
+}
+.medalart canvas,
+.medallock {
+  width: min(55%, 143px);
+  transition: transform 0.45s cubic-bezier(0.37, 1.63, 0.6, 0.98);
+  filter: drop-shadow(0 8px 10px #13081950);
+}
+.medalpanel:enabled:hover canvas,
+.medalpanel:focus-visible canvas {
+  transform: translateY(-3px) rotate(-6deg) scale(1.09);
+}
+.medalart span {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  border: 1px solid #ffffff40;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: #fff;
+  background: #10091799;
+}
+.medalart span svg {
+  width: 12px;
+  height: 12px;
+}
+.medalmeta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px;
+  gap: 7px;
+}
+.medalmeta strong {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ink);
+  font-size: 18px;
+  letter-spacing: -0.7px;
+}
+.medalmeta p,
+.collection p {
+  font-weight: 420;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--sub);
+  margin: 0;
+}
+.review-medal .medalart {
+  --flash: #9d3858;
+  --deep: #2e0c24;
+  --glow: #ffadc1;
+}
+.plan .medalart {
+  --flash: #1e739a;
+  --deep: #0b2338;
+  --glow: #95e7ff;
+}
+.pace .medalart {
+  --flash: #a84a25;
+  --deep: #311318;
+  --glow: #ffb785;
+}
+.budget .medalart {
+  --flash: #377653;
+  --deep: #071f1c;
+  --glow: #a9fac0;
+}
+.medalpanel.review-medal {
+  --meter: #dc5379;
+}
+.medalpanel.plan {
+  --meter: #279ccb;
+}
+.medalpanel.pace {
+  --meter: #e57d32;
+}
+.medalpanel.budget {
+  --meter: #21a474;
+}
+.medalpanel.habit {
+  --meter: #a372e1;
+}
+.medalpanel.goal {
+  --meter: #5283df;
+}
+.medalpanel.fast {
+  --meter: #19a58f;
+}
+.medalpanel.best {
+  --meter: #d3942c;
+}
+button .medallock .medalring {
+  width: 83%;
+  height: 83%;
+  position: absolute;
+  transform: rotate(-90deg);
+  stroke: currentColor;
+  stroke-width: 4;
+  fill: none;
+  pointer-events: none;
+}
+.medalstatus {
+  margin-top: auto;
+  padding-top: 7px;
+  display: grid;
+  gap: 7px;
+}
+.medalnumbers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  font-size: 12px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.medalnumbers b {
+  color: var(--ink);
+  font-weight: 650;
+}
+.medaltip {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--sub);
+}
+.medaltrack {
+  background: var(--line);
+  height: 6px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.medaltrack i {
+  display: block;
+  height: 100%;
+  background: var(--meter);
+  border-radius: inherit;
+}
+.awardtools,
+.awardlinks,
+.awardfilters,
+.awardtotal > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.awardtools {
+  gap: 14px;
+  margin-bottom: 2px;
+}
+.awardtotal {
+  min-width: 155px;
+  display: grid;
+  gap: 7px;
+}
+.awardtotal strong {
+  font-size: 14px;
+  letter-spacing: -0.3px;
+}
+.awardtotal > div {
+  gap: 3px;
+}
+.awardtotal i {
+  height: 5px;
+  border-radius: 4px;
+  flex: 1;
+  background: var(--outline);
+}
+.awardtotal i.filled {
+  background: var(--accent);
+}
+.awardfilters {
+  padding: 3px;
+  gap: 2px;
+  border-radius: 10px;
+  background: var(--line);
+}
+.workspace .awardfilters button {
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  box-shadow: none;
+  padding: 0 13px;
+  height: 30px;
+  font-size: 12px;
+}
+.workspace .awardfilters button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 4px #16112612;
+}
+.awardlinks {
+  margin-left: auto;
+}
+.workspace .awardlinks button {
+  font-size: 12px;
+  padding: 0 11px;
+  height: 35px;
+  gap: 4px;
+}
+.awardlinks button svg {
+  width: 14px;
+}
+.awardnote {
+  line-height: 1.55;
+}
+@media (max-width: 740px) {
+  .awardlinks {
+    margin-left: 0;
+    gap: 5px;
+  }
+  .workspace .awardlinks button {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+  .awardtools {
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .awardtotal {
+    min-width: 116px;
+  }
+  .awardtotal strong {
+    font-size: 12px;
+  }
+  .workspace .awardfilters button {
+    padding: 0 9px;
+  }
+  .medalstatus {
+    padding-top: 2px;
+  }
+}
+.collection .goalform form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+}
+.collection .goalform form label {
+  max-width: 100%;
+  display: grid;
+  gap: 7px;
+  flex: 1;
+  font-size: 13px;
+}
+.monthbar {
+  display: grid;
+  gap: 9px;
+}
+.monthbar progress {
+  width: 100%;
+  accent-color: var(--green);
+  height: 9px;
+}
+.cardview,
+.showwins,
+.cardview label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+.cardview {
+  flex-direction: column;
+}
+.showwins,
+.cardview label {
+  flex-direction: row;
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  gap: 8px;
+  color: var(--text);
+}
+.cardview input,
+.showwins input {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+.cardview canvas {
+  width: min(100%, 44dvh);
+  border-radius: 13px;
+  box-shadow: 0 6px 20px #14011121;
+  aspect-ratio: 4/5;
+  margin-bottom: 3px;
+}
+.awardpager {
+  padding: 0 0 10px;
+  font-size: 13px;
+}
+.awardpager button {
+  height: 30px;
+  padding: 0 10px;
+}
+.workspace button.earned {
+  display: flex;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 12px;
+  padding: 7px 16px 7px 8px;
+  height: auto;
+  border-radius: 12px;
+}
+.earned canvas {
+  width: 56px;
+}
+.earned span {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  white-space: normal;
+}
+dialog:has(.cardview) {
+  width: min(95vw, 460px);
+}
+@media (min-width: 741px) and (max-width: 1180px) {
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1020px) {
+  .shelf {
+    gap: 10px;
+  }
+  .medalmeta {
+    padding: 15px;
+  }
+  .medalart {
+    padding: 16px 0 34px;
+  }
+}
+@media (max-width: 740px) {
+  .shelf {
+    grid-template-columns: 1fr;
+  }
+  .workspace button.medalpanel {
+    display: grid;
+    grid-template-columns: 33% 1fr;
+  }
+  .medalart {
+    padding: 0 0 25px;
+  }
+  .medalart:has(.medallock) {
+    padding: 0;
+  }
+  .medallock {
+    gap: 5px;
+  }
+  .medallock b {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .medalart canvas,
+  .medallock {
+    width: min(100%, 132px);
+  }
+  .medalart span {
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+  }
+  .medalmeta strong {
+    font-size: 17px;
+  }
+  .medalmeta small {
+    padding: 0;
+  }
+  .cardview .row {
+    gap: 6px;
+  }
+  .cardview button {
+    padding: 0 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .medalart canvas {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cardview button:has(.lucide-rotate-ccw) {
+    display: none;
+  }
+}

@@ -1,0 +1,461 @@
+.brief {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.workspace .brief button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  height: auto;
+  white-space: normal;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 19px 21px;
+  gap: 16px;
+  min-width: 0;
+}
+.brief button > span {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+  z-index: 1;
+  overflow-wrap: anywhere;
+}
+.brief button > span strong {
+  font-size: 17px;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+.brief button > span small:first-child,
+.weekhero small:first-child {
+  letter-spacing: 0.095em;
+  font-weight: 650;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.workspace .brief .goalcard,
+.workspace .weekhero {
+  background: linear-gradient(122deg, #4e0922, #850726 60%, #aa2645);
+  border: none;
+  color: white;
+  isolation: isolate;
+}
+.goalcard small,
+.weekhero small,
+.weekhero p {
+  color: #ffe2e9;
+}
+.workspace .brief .weeklycard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.weeklycard > svg:first-child {
+  box-sizing: content-box;
+  background: var(--tint);
+  padding: 13px;
+  color: var(--accent);
+  border-radius: 15px;
+  width: 23px;
+  height: 23px;
+}
+.brief button > svg:last-child {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+}
+.workspace .motif {
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  opacity: 0.26;
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent, #000);
+}
+.goalring {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex-shrink: 0;
+  width: 75px;
+  height: 75px;
+  color: var(--accent);
+}
+.goalcard .goalring {
+  color: white;
+  width: 65px;
+  height: 65px;
+}
+.workspace .goalring svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+.goalring b {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.goalring circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6;
+  opacity: 0.22;
+}
+.goalring .sweep {
+  opacity: 1;
+  stroke-linecap: round;
+}
+.newweek {
+  display: block;
+  background: var(--accent);
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-radius: 50%;
+}
+.coachprofile {
+  margin-bottom: 18px;
+}
+.goalbody {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.goalbody > div + div {
+  min-width: 0;
+  flex: 1;
+}
+.habitdots {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 4px;
+  margin: 12px 0 6px;
+  max-width: 580px;
+}
+.habitdots i {
+  height: 16px;
+  background: var(--line);
+  border-radius: 4px;
+}
+.habitdots .hit {
+  background: var(--green);
+}
+.habitdots .miss {
+  background: var(--red);
+}
+.habitdots .unknown {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--line) 0 4px,
+    var(--sub) 4px 6px
+  );
+}
+.pledge {
+  background: var(--tint);
+  border-left: 3px solid var(--accent);
+  border-radius: 3px 10px 10px 3px;
+  padding: 12px 16px;
+  color: var(--text);
+}
+.coachproof {
+  max-height: 325px;
+  overflow: auto;
+}
+.workspace .coachproof > button,
+.coachproof > div {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  height: auto;
+  min-height: 45px;
+  white-space: normal;
+  justify-content: space-between;
+  padding: 10px 5px;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.workspace .coachproof > button:hover {
+  background: var(--tint);
+}
+.emptyweek > svg {
+  width: 42px;
+  height: 42px;
+  color: var(--accent);
+}
+.weekhero {
+  position: relative;
+  overflow: hidden;
+}
+.weekhero h2 {
+  color: white;
+  font-size: clamp(30px, 4vw, 48px);
+  letter-spacing: -0.05em;
+  margin: 12px 0 6px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.weekhero p {
+  font-size: 15px;
+}
+.weekmetrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.weekmetrics > div {
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+}
+.weekmetrics b {
+  font-size: clamp(16px, 1.5vw, 22px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+.weekbars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.workspace .weekbars button {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  background: var(--inset);
+  height: 170px;
+  min-width: 0;
+  padding: 4px 0 9px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.workspace .weekbars button.selected,
+.workspace .weekbars button:hover:enabled {
+  outline: 1px solid var(--accent);
+  background: var(--tint);
+  color: var(--accent);
+}
+.weekbars button span {
+  flex: 1;
+  position: relative;
+  width: 100%;
+  background: linear-gradient(
+    transparent 49.6%,
+    var(--outline) 49.6% 50.4%,
+    transparent 50.4%
+  );
+}
+.weekbars i {
+  display: block;
+  position: absolute;
+  left: 24%;
+  width: 52%;
+  border-radius: 5px;
+  transform-origin: center bottom;
+}
+@media (max-width: 1000px) {
+  .brief {
+    grid-template-columns: 1fr;
+  }
+  .weekmetrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .workspace .brief button {
+    padding: 14px 15px;
+    gap: 12px;
+  }
+  .brief {
+    gap: 10px;
+  }
+  .brief button > span strong {
+    font-size: 15px;
+  }
+  .goalring,
+  .goalcard .goalring {
+    width: 56px;
+    height: 56px;
+  }
+  .goalring b {
+    font-size: 12px;
+  }
+  .goalbody {
+    gap: 10px;
+  }
+  .weekmetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .weekmetrics > div:last-child {
+    grid-column: span 2;
+  }
+  .weekbars {
+    gap: 3px;
+  }
+  .habitdots {
+    gap: 2px;
+  }
+  .weekprint select {
+    font-size: 12px;
+  }
+  .workspace .weekbars button {
+    font-size: 11px;
+  }
+  .weekhero .motif {
+    opacity: 0.14;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes edgeEnter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes edgeDraw {
+    from {
+      stroke-dashoffset: 100;
+    }
+  }
+  @keyframes edgeWave {
+    from {
+      stroke-dasharray: 0 500;
+    }
+    to {
+      stroke-dasharray: 500 500;
+    }
+  }
+  @keyframes edgeGrow {
+    from {
+      transform: scaleY(0.1);
+      opacity: 0.25;
+    }
+  }
+  .workspace main,
+  .bubble,
+  dialog[open]:not(.arrival),
+  .toast {
+    animation: edgeEnter 0.25s ease-out;
+  }
+  .toast {
+    animation-name: edgeFade;
+  }
+  @keyframes edgeFade {
+    from {
+      opacity: 0;
+    }
+  }
+  .sweep {
+    animation: edgeDraw 0.8s ease-out;
+  }
+  .motif .wave {
+    animation: edgeWave 1.4s ease-out;
+  }
+  .weekbars i,
+  .habitdots i,
+  .dots i {
+    animation: edgeGrow 0.45s ease-out;
+  }
+  .workspace .brief button,
+  .brief button > svg:last-child,
+  .railnav button {
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .brief button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 23px #4d0a1d17;
+  }
+  .brief button:hover > svg:last-child {
+    transform: translateX(3px);
+  }
+  .railnav button:hover {
+    transform: translateX(2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  .rail,
+  .toolbar,
+  .toast,
+  .hero,
+  .weekprint > .row,
+  .weekprint section > small:nth-child(2),
+  .weekprint .coachproof {
+    display: none !important;
+  }
+  .workspace,
+  .desk,
+  .desk main {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  .weekprint,
+  .weekhero,
+  .weekbars i {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .weekprint .panel {
+    break-inside: avoid;
+  }
+  .weekprint > section:last-of-type {
+    display: none;
+  }
+  .weekprint .duo {
+    grid-template-columns: 1fr 1fr;
+  }
+  .weekmetrics {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media print {
+  .askweek,
+  .toast,
+  .scrim,
+  dialog {
+    display: none !important;
+  }
+  .weekhero,
+  .weekhero small,
+  .weekhero h2,
+  .weekhero p {
+    color: #fff !important;
+  }
+}
+.workspace .brief strong,
+.reviewbanner strong {
+  font-weight: 650;
+}
+.workspace .brief,
+.workspace .reviewbanner,
+.workspace .coachprofile {
+  margin-bottom: 0;
+}

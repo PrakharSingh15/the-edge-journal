@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+*.sqlite*
+*.db*
+.env*
+data/
+backups/
+*.pem
+*.key
+*.log
+*.zip
+*.app/
+build/
+mac/native/Bull.iconset/
+mac/Coach
+*/public/app.js
+*/public/greeting.woff2

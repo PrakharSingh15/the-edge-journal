@@ -1,0 +1,136 @@
+.workspace .reviewbanner {
+  padding: 16px 21px;
+  border: 1px solid var(--line);
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  height: auto;
+  text-align: left;
+  white-space: normal;
+  background: var(--surface);
+  color: var(--accent);
+  justify-content: flex-start;
+  margin-bottom: 18px;
+  border-radius: 15px;
+}
+.reviewbanner span {
+  margin-right: auto;
+  display: grid;
+  gap: 5px;
+  color: var(--ink);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.reviewbanner small {
+  color: var(--sub);
+  font-weight: 400;
+}
+.reviewbanner svg {
+  flex-shrink: 0;
+}
+.reviewstats {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--inset);
+}
+.dots {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 4px;
+}
+.dots i {
+  height: 29px;
+  background: var(--line);
+  border-radius: 4px;
+}
+.dots i.miss {
+  background: var(--red);
+}
+.dots i.ok {
+  background: var(--green);
+}
+.bigscore {
+  font-size: clamp(19px, 2.2vw, 30px);
+  letter-spacing: -0.04em;
+}
+.workspace .premium {
+  border-color: var(--accent);
+  background: linear-gradient(155deg, var(--tint), var(--surface) 62%);
+}
+.plans .row svg,
+.rubric {
+  color: var(--accent);
+}
+.rubric {
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+.proof {
+  max-height: 480px;
+  overflow: auto;
+}
+.proof > div {
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 3px;
+  border-top: 1px solid var(--line);
+  grid-template-columns: 1fr 1fr auto;
+}
+.proof small {
+  display: block;
+}
+.workspace .railnav button {
+  flex-shrink: 0;
+  height: 35px;
+}
+.workspace .railnav > small {
+  margin-top: 12px;
+}
+.workspace .railnav {
+  flex-shrink: 0;
+}
+.workspace .stack select {
+  max-width: 100%;
+}
+@media (max-width: 700px) {
+  .reviewbanner b {
+    display: none;
+  }
+  .proof > div {
+    grid-template-columns: 1fr auto;
+  }
+  .proof .row {
+    grid-column: 1/-1;
+  }
+  .dots {
+    gap: 2px;
+  }
+}
+
+.outcomes {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.outcomes small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+.outcomes i {
+  height: 7px;
+  width: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--green);
+}
+.outcomes i.miss {
+  background: var(--red);
+}
+.workspace .callout button.link {
+  height: auto;
+  padding: 2px 4px;
+  vertical-align: middle;
+}
