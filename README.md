@@ -19,4 +19,8 @@ For a local preview, use the edition README and a fresh data directory. The Mac 
 
 ## Safety and deployment
 
-This is source code for private evaluation and development, not a hosted public service. No trading-account databases, user profiles, credentials, backups, compiled apps, dependencies, or personal trading records are included. See the edition documentation on data providers, setup and security. Public deployment requires security review and appropriate market-data and redistribution rights. The software does not execute broker trades. Third-party notices are retained in each edition. No new license is granted for the project source.
+This open-source repository contains development source code, not a hosted public service. No trading-account databases, user profiles, credentials, backups, compiled apps, dependencies, or personal trading records are included. See the edition documentation on data providers, setup and security. Public deployment requires security review and appropriate market-data and redistribution rights. The software does not execute broker trades. Third-party notices are retained in each edition.
+
+## License
+
+The project’s original source code and documentation are licensed under the [MIT License](LICENSE). Third-party components, fonts and assets remain subject to their respective licenses and notices. The license does not grant rights to third-party market data or trademarks.
